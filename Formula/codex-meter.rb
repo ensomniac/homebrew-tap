@@ -7,7 +7,9 @@ class CodexMeter < Formula
   license "MIT"
 
   depends_on :macos
-  depends_on macos: :ventura
+  on_macos do
+    depends_on macos: :ventura
+  end
 
   def install
     system "./scripts/build.sh", buildpath/"Codex Meter.app"
